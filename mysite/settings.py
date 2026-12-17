@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -32,6 +33,7 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'polls.apps.PollsConfig',  # polls 앱 등록
+    'accounts',  # accounts 앱 추가 (회원가입/로그인)
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -55,7 +57,7 @@ ROOT_URLCONF = 'mysite.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],  # ✅ 공통 템플릿 폴더
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -116,6 +118,17 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',   # ✅ 공통 static 폴더
+]
+
+# 배포용(지금 당장은 없어도 됨, 하지만 나중에 꼭 필요)
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# 로그인 / 로그아웃 후 이동할 페이지 (URL name 사용)
+LOGIN_REDIRECT_URL = "polls:index"   # 로그인 성공 후 polls 홈으로
+LOGOUT_REDIRECT_URL = "polls:index"  # 로그아웃 후 polls 홈으로
 
 
 # Email

@@ -19,5 +19,7 @@ from django.urls import include, path
 
 urlpatterns = [
     path("polls/", include("polls.urls")),  # polls 앱의 URL 연결
+    path("accounts/", include("accounts.urls")),  # 회원가입 (signup)
+    path("accounts/", include("django.contrib.auth.urls")),  # 로그인/로그아웃 자동 제공
     path("admin/", admin.site.urls),
 ]
